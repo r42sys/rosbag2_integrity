@@ -1,0 +1,21 @@
+{
+  "name": "ros2-lyrical-integrity",
+
+  "build": {
+      "dockerfile": "Dockerfile",
+  },
+  "runArgs": [
+    "--network=host",
+    "--cap-add=SYS_PTRACE",
+    "--security-opt=seccomp=unconfined"
+  ],
+
+  "containerUser": "devuser",
+  "remoteUser": "devuser",
+  "updateRemoteUserUID": true,
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/rosbag2_integrity,type=bind",
+  "workspaceFolder": "/rosbag2_integrity",
+
+  "postCreateCommand": "rosdep update && sudo apt-get update && sudo rosdep install --from-paths . --ignore-src --rosdistro lyrical -r -y"
+}
